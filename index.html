@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Website for the research article on decentralized coordination on a shared robot, with MuJoCo demonstrations and paired experiments.">
+  <title>Motion proposals and execution constraints for decentralized coordination on a shared robot</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="demonstrations.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true"></span>Mobile manipulation</a>
+      <nav aria-label="On this page">
+        <a href="#method">Method</a>
+        <a href="#demos">Demonstrations</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="article-title">
+      <div class="hero-content">
+        <p class="eyebrow">Research article</p>
+        <h1 id="article-title">Motion proposals and execution constraints for decentralized coordination on a shared robot</h1>
+        <p class="lede">A mobile base can clear an obstacle while the arm it carries hits it. Three agents coordinate navigation, reaching and collision avoidance by reviewing proposed motions before they execute.</p>
+        <p class="authors">Jorge Gutiérrez<sup>1</sup>, L. Enrique Sucar<sup>1</sup>, Rafael Murrieta-Cid<sup>2</sup></p>
+        <ul class="affiliations" aria-label="Author affiliations">
+          <li><sup>1</sup> Instituto Nacional de Astrofísica, Óptica y Electrónica (INAOE), Mexico</li>
+          <li><sup>2</sup> Centro de Investigación en Matemáticas (CIMAT), Mexico</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="button" href="#demos">Watch the coordination replay</a>
+          <a class="text-link" href="#results">Explore the results</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="media/escena-coordinacion.png" width="1157" height="651" fetchpriority="high" alt="RB1 mobile base with a Kinova Jaco arm in a furnished room. Cyan points mark a proposed base motion. The bottle target sits on a coffee table to the left.">
+        <figcaption><span>RB1 + Kinova Jaco</span><span>Furnished room in MuJoCo</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="method" class="section method-section" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="method-title">How the agents coordinate</h2>
+          <p>The agents share the state of one robot and exchange proposals and constraints. Each agent plans for its own task. The reaching and escape agents take turns controlling the arm, with escape given priority when required.</p>
+        </div>
+        <div class="agent-grid">
+          <article class="agent agent-navigation">
+            <h3>Navigation</h3>
+            <p>Plans a route for the RB1 base to bring the bottle into the arm’s workspace. The agent proposes the route for review before executing it.</p>
+          </article>
+          <article class="agent agent-escape">
+            <h3>Arm escape</h3>
+            <p>Checks where the mounted arm would be along the proposed route. If a conflict is predicted, the agent can move the arm or identify a base transition to avoid.</p>
+          </article>
+          <article class="agent agent-reaching">
+            <h3>Arm reaching</h3>
+            <p>Plans motion for the Kinova Jaco when the bottle enters reach. The arm moves toward geometric contact with the target once it has access to the joints.</p>
+          </article>
+        </div>
+        <div class="proposal-review">
+          <h3>Each review applies to one version of the route</h3>
+          <p>Escape can clear the route, hold a step until an arm movement is confirmed, or exclude a transition. When navigation chooses a replacement route, it submits that route for a fresh review.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos" class="section container" aria-labelledby="demos-title">
+      <div class="section-intro">
+        <h2 id="demos-title">Five coordination replays</h2>
+        <p>Follow a predicted overlap with the sofa through a pause and recovery, then compare how the agents respond in the other cases.</p>
+      </div>
+      <div class="demo-grid">
+        <figure class="player">
+          <video id="replay" controls playsinline preload="metadata" width="1200" height="676"
+            src="media/coordinacion-pausa-escape.mp4" poster="media/coordinacion-pausa-escape.webp"
+            aria-labelledby="replay-title" aria-describedby="replay-description">
+            <a href="media/coordinacion-pausa-escape.mp4">Open the pause, escape and resume replay</a>
+          </video>
+          <figcaption class="player-caption">
+            <h3 id="replay-title">Pause, escape and resume</h3>
+            <p id="replay-description">The escape agent predicts an overlap with the sofa and requests a pause. The arm moves clear, the base resumes, and the reaching agent moves the arm toward the bottle.</p>
+            <p id="replay-detail" class="replay-detail"></p>
+          </figcaption>
+        </figure>
+        <div class="playlist" id="replay-cases" aria-label="Replay cases">
+          <a class="case" href="media/coordinacion-pausa-escape.mp4" data-case="pause" aria-current="true">
+            <img src="media/coordinacion-pausa-escape.webp" alt="" width="1200" height="676" loading="lazy">
+            <span><strong>Pause, escape and resume</strong><span>The base waits for the arm to clear</span></span>
+          </a>
+          <a class="case" href="media/coordinacion-escape-proactivo.mp4" data-case="advance">
+            <img src="media/coordinacion-escape-proactivo.webp" alt="" width="1200" height="676" loading="lazy">
+            <span><strong>Move the arm in advance</strong><span>The base keeps its route</span></span>
+          </a>
+          <a class="case" href="media/coordinacion-replaneacion.mp4" data-case="replan">
+            <img src="media/coordinacion-replaneacion.webp" alt="" width="1200" height="676" loading="lazy">
+            <span><strong>Replan with the arm fixed</strong><span>The base avoids a blocked transition</span></span>
+          </a>
+          <a class="case" href="media/coordinacion-sin-conflicto.mp4" data-case="clear">
+            <img src="media/coordinacion-sin-conflicto.webp" alt="" width="1200" height="676" loading="lazy">
+            <span><strong>Continue without a predicted conflict</strong><span>Navigation and reaching proceed</span></span>
+          </a>
+          <a class="case" href="media/coordinacion-control-negativo.mp4" data-case="control">
+            <img src="media/coordinacion-control-negativo.webp" alt="" width="1200" height="676" loading="lazy">
+            <span><strong>Run without coordination</strong><span>Control case with recorded overlap</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="replay-moments" id="replay-moments" hidden>
+        <h3>Jump to a moment in the pause replay</h3>
+        <div class="moment-list">
+          <button type="button" data-time="0"><span>0:00</span>Propose a route</button>
+          <button type="button" data-time="5.5"><span>0:05.5</span>Review and pause</button>
+          <button type="button" data-time="8"><span>0:08</span>Move the arm clear</button>
+          <button type="button" data-time="11.5"><span>0:11.5</span>Resume navigation</button>
+          <button type="button" data-time="17"><span>0:17</span>Reach the bottle</button>
+        </div>
+      </div>
+      <p id="replay-status" class="sr-only" role="status"></p>
+      <p class="section-note">The videos replay archived robot configurations. Playback timing was edited for viewing. In the control case, playback stops at the first sampled pose with a detected overlap.</p>
+    </section>
+
+    <section id="results" class="section results-section" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="results-title">Success across six conditions</h2>
+          <p>Each condition used the same 100 starts in one furnished MuJoCo room. In each selected start, the initial base route would carry the arm into an obstacle if its posture stayed fixed.</p>
+        </div>
+
+        <table class="results-table" aria-describedby="results-note">
+          <caption class="sr-only">Completed tasks, collisions and time limit for each coordination condition</caption>
+          <thead>
+            <tr><th scope="col">Condition</th><th scope="col">Solved</th><th scope="col">Collisions</th><th scope="col">Time limit</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Arm moves in advance</th><td>94 <span aria-hidden="true" class="bar" style="--success: 94%"></span></td><td>6</td><td>180 s</td></tr>
+            <tr><th scope="row">Base pauses for arm motion</th><td>94 <span aria-hidden="true" class="bar" style="--success: 94%"></span></td><td>6</td><td>180 s</td></tr>
+            <tr><th scope="row">Arm remains fixed; base replans</th><td>99 <span aria-hidden="true" class="bar" style="--success: 99%"></span></td><td>1</td><td>900 s</td></tr>
+            <tr><th scope="row">No coordination</th><td>0 <span aria-hidden="true" class="bar" style="--success: 0%"></span></td><td>100</td><td>180 s</td></tr>
+            <tr><th scope="row">No proposal-specific review</th><td>0 <span aria-hidden="true" class="bar" style="--success: 0%"></span></td><td>100</td><td>180 s</td></tr>
+            <tr><th scope="row">No transition constraints</th><td>0 <span aria-hidden="true" class="bar" style="--success: 0%"></span></td><td>100</td><td>180 s</td></tr>
+          </tbody>
+        </table>
+
+        <p class="section-note" id="results-note">Trial counts from Table 1 of the manuscript. Success required completing both goal tests and passing the geometric collision check of the executed motion. All three agents used local heat-diffusion planners. No trial ended in deadlock or at the time limit.</p>
+        <div class="result-interpretation">
+          <h3>Where the coordinated trials failed</h3>
+          <p>Both arm-motion modes collided on the same six starts, with the base stationary at the first detected collision. Fixed-arm replanning used a longer time limit and collided on a different start while the base was moving.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Jorge Gutiérrez · L. Enrique Sucar · Rafael Murrieta-Cid</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
